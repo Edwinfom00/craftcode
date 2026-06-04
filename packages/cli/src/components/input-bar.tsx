@@ -1,3 +1,5 @@
+import type { KeyBinding } from "@opentui/core";
+import { EmptyBorder } from "./border";
 import { StatusBar } from "./status-bar";
 
 type Props = {
@@ -5,11 +7,26 @@ type Props = {
     disabled?:boolean;
 }
 
+export const TEXTAREA_KEY_BINDINGS: KeyBinding[] = [
+  { name: "return", action: "submit" },
+  { name: "enter", action: "submit" },
+  { name: "return", shift: true, action: "newline" },
+  { name: "enter", shift: true, action: "newline" },
+];
+
+
 export function InputBar({onSubmit, disabled= false}: Props) {
     return(
-        <box width="100%" alignItems="center">
+       <box width="100%" alignItems="center">
             <box
-                // TODO: 
+               border={["left"]}
+               borderColor="cyan"
+               customBorderChars={{
+                ...EmptyBorder,
+                vertical: "┃",
+                bottomLeft:"┃"
+               }}
+               width="100%"
             >
                 <box
                     position="relative"
@@ -22,6 +39,7 @@ export function InputBar({onSubmit, disabled= false}: Props) {
                 >
                     <textarea 
                         focused={!disabled}
+                        keyBindings={TEXTAREA_KEY_BINDINGS}
                         placeholder={`Ask anything.... "Fix a bug in the database"`}
                     />
                     <StatusBar/>
